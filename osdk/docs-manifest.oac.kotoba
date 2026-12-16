@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/fukurow
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.fukurowowlreasoning.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/fukurow")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 30439)
+    (:md/sha256 "782aa03217fb4a827011ba55555b9a5c955282b1d3dc7231d26050d8ec8cbe2e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README_JA.md")
+    (:md/role :doc)
+    (:md/bytes 31024)
+    (:md/sha256 "a9f4cbaea3f6e6eca059999d8778949f49dbb9fe664fff67aa57a82083665598"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "astoro/README.md")
+    (:md/role :readme)
+    (:md/bytes 3159)
+    (:md/sha256 "0a95d7912808f9e007a93d0074eb9335bc1e4c677e7a4564a57c563048b6821c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "scripts/e2e/README.md")
+    (:md/role :readme)
+    (:md/bytes 3017)
+    (:md/sha256 "b01383688ed5144036f660251e3f6f4a761069924dad64dc3855933691187c98"))
+
+)
