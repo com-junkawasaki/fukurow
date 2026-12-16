@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/fukurow
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.fukurowowlreasoning.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/fukurow")
+  (:iri-base "https://itonami.cloud/ns/fukurow-owl-reasoning#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :fukurow-owl-reasoning/ReasoningCrate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :fukurow-owl-reasoning/entityId)
+    (:required [:fukurow-owl-reasoning/entityId :fukurow-owl-reasoning/crateName :fukurow-owl-reasoning/version :fukurow-owl-reasoning/edition :fukurow-owl-reasoning/isWasmCompatible :fukurow-owl-reasoning/lastUpdated])
+    (:invariant "Every ReasoningCrate must declare isWasmCompatible and have a valid semver version string.")
+    (:meaning "governed-artifact"))
+
+  (class :fukurow-owl-reasoning/InferencePipeline
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :fukurow-owl-reasoning/entityId)
+    (:required [:fukurow-owl-reasoning/entityId :fukurow-owl-reasoning/pipelineName :fukurow-owl-reasoning/stepCount :fukurow-owl-reasoning/throughputPerSecond :fukurow-owl-reasoning/isActive :fukurow-owl-reasoning/created])
+    (:invariant "An InferencePipeline must reference at least one ReasoningCrate and have stepCount greater than zero.")
+    (:meaning "orchestration"))
+
+  (class :fukurow-owl-reasoning/KnowledgeGraphArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :fukurow-owl-reasoning/entityId)
+    (:required [:fukurow-owl-reasoning/entityId :fukurow-owl-reasoning/format :fukurow-owl-reasoning/tripleCount :fukurow-owl-reasoning/namespace :fukurow-owl-reasoning/isValid :fukurow-owl-reasoning/loadedAt])
+    (:invariant "A KnowledgeGraphArtifact must have tripleCount >= 0 and a non-empty namespace.")
+    (:meaning "data-artifact"))
+
+  (class :fukurow-owl-reasoning/CyberThreatPattern
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :fukurow-owl-reasoning/entityId)
+    (:required [:fukurow-owl-reasoning/entityId :fukurow-owl-reasoning/patternId :fukurow-owl-reasoning/severity :fukurow-owl-reasoning/detectionConfidence :fukurow-owl-reasoning/isEnabled :fukurow-owl-reasoning/lastTriggered])
+    (:invariant "A CyberThreatPattern must have detectionConfidence in [0.0, 1.0] and severity in {low, medium, high, critical}.")
+    (:meaning "security-detector"))
+
+  (class :fukurow-owl-reasoning/ObservabilityMetric
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :fukurow-owl-reasoning/entityId)
+    (:required [:fukurow-owl-reasoning/entityId :fukurow-owl-reasoning/metricName :fukurow-owl-reasoning/metricValue :fukurow-owl-reasoning/unit :fukurow-owl-reasoning/isAlerting :fukurow-owl-reasoning/collectedAt])
+    (:invariant "An ObservabilityMetric must have a non-empty unit and metricValue >= 0.")
+    (:meaning "telemetry"))
+
+  (class :fukurow-owl-reasoning/SparqlQueryPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :fukurow-owl-reasoning/entityId)
+    (:required [:fukurow-owl-reasoning/entityId :fukurow-owl-reasoning/queryText :fukurow-owl-reasoning/estimatedCost :fukurow-owl-reasoning/operatorCount :fukurow-owl-reasoning/isCompliant :fukurow-owl-reasoning/optimizedAt])
+    (:invariant "A SparqlQueryPlan must have operatorCount >= 1 and estimatedCost >= 0.0.")
+    (:meaning "query-optimizer"))
+
+  (relation :fukurow-owl-reasoning/containsCrate
+    (:from :fukurow-owl-reasoning/InferencePipeline)
+    (:to :fukurow-owl-reasoning/ReasoningCrate)
+    (:foreign-key :fukurow-owl-reasoning/entityId))
+
+  (relation :fukurow-owl-reasoning/loadsArtifact
+    (:from :fukurow-owl-reasoning/InferencePipeline)
+    (:to :fukurow-owl-reasoning/KnowledgeGraphArtifact)
+    (:foreign-key :fukurow-owl-reasoning/entityId))
+
+  (relation :fukurow-owl-reasoning/detectsPattern
+    (:from :fukurow-owl-reasoning/KnowledgeGraphArtifact)
+    (:to :fukurow-owl-reasoning/CyberThreatPattern)
+    (:foreign-key :fukurow-owl-reasoning/entityId))
+
+  (relation :fukurow-owl-reasoning/emitsMetric
+    (:from :fukurow-owl-reasoning/ReasoningCrate)
+    (:to :fukurow-owl-reasoning/ObservabilityMetric)
+    (:foreign-key :fukurow-owl-reasoning/entityId))
+
+  (relation :fukurow-owl-reasoning/optimizesQuery
+    (:from :fukurow-owl-reasoning/InferencePipeline)
+    (:to :fukurow-owl-reasoning/SparqlQueryPlan)
+    (:foreign-key :fukurow-owl-reasoning/entityId))
+
+  (cross-relation :fukurow-owl-reasoning/fukurowOwlReasoningToRepositoryAnchor
+    (:from :fukurow-owl-reasoning/ReasoningCrate)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :fukurow-owl-reasoning/repositoryAnchorId))
+
+  (cross-relation :fukurow-owl-reasoning/fukurowOwlReasoningToCanonicalParent
+    (:from :fukurow-owl-reasoning/ReasoningCrate)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :fukurow-owl-reasoning/canonicalTargetId))
+
+  (action :fukurow-owl-reasoning/register-crate
+    (:target :fukurow-owl-reasoning/ReasoningCrate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new Fukurow workspace crate into the ontology with its metadata and WebAssembly compatibility flag."))
+
+  (action :fukurow-owl-reasoning/validate-graph
+    (:target :fukurow-owl-reasoning/KnowledgeGraphArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run SHACL validation against a loaded knowledge graph artifact and update its isValid property."))
+
+  (action :fukurow-owl-reasoning/activate-threat-pattern
+    (:target :fukurow-owl-reasoning/CyberThreatPattern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enable a cyber threat detection pattern for active monitoring within the SIEM integration."))
+
+  (action :fukurow-owl-reasoning/optimize-sparql-plan
+    (:target :fukurow-owl-reasoning/SparqlQueryPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger the SPARQL optimizer to produce an algebraically optimized execution plan for a query."))
+
+  (action :fukurow-owl-reasoning/escalate-metric-alert
+    (:target :fukurow-owl-reasoning/ObservabilityMetric)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an observability metric as alerting when it exceeds configured thresholds."))
+
+)

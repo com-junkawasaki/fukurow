@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-fukurow-v1",
+  "ontologyApiName": "comJunkawasakiFukurow",
+  "ontologySha256": "20927cb749b13eb1d8f2b7f0569dfe9a0a42e43f8578125a66d1fffd408153ac",
+  "ontologyMetadataSha256": "839ee97ff3498bcd299a65ab30045cde431213f267ff2cc2125da662482f0354",
+  "sdkTreeSha256": "37ab8092ec12f738c0fc4ae765a7d794ee7950fc5b93051594efe0b1fb6d8861",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3d4fa6902733e2dc5b0ca922bd5520ff8a944a03778534b59707a27f09cb7067"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d82b1e69ac7b68689e902c405413d1eaf5bce05975874d71937c1ecbad697f13"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6d76486e53a67494f3c4ede6781e0242fe1d0edbc2991ec29315825c1e9e6b94"
+    },
+    {
+      "path": "sdk/ontology/actions/activateThreatPattern.ts",
+      "sha256": "8b2eb2849a3b5df3c3c36ae67deb5952a9a9890f93924e4fd1fb3b2180a352f9"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateMetricAlert.ts",
+      "sha256": "bb228cc2c00817fa1254ba8650f949fb01673a010c2a5c4df6e4b4875f3a368f"
+    },
+    {
+      "path": "sdk/ontology/actions/optimizeSparqlPlan.ts",
+      "sha256": "152dafb473507dd65057aa4be3a036e216cac6625dcf90986d3ccbc94db565cb"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCrate.ts",
+      "sha256": "cb0c1955d441a676982eae2183f6e42931b2a0dcf3723543372c7f2bb878bf92"
+    },
+    {
+      "path": "sdk/ontology/actions/validateGraph.ts",
+      "sha256": "1883675ea7f088799537068093686837419245687c600e0678b21ba15eba5506"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8acd9a4e58f4e99bd64fa8326b8d55574d6ebb89f63e975e0a3e81f624ac04d5"
+    },
+    {
+      "path": "sdk/ontology/objects/CyberThreatPattern.ts",
+      "sha256": "a34b14cf92a19b663ea28148cd565acdc6dc3e96c98e8abb6fdb5471e4279290"
+    },
+    {
+      "path": "sdk/ontology/objects/InferencePipeline.ts",
+      "sha256": "efa94571829784af6f2c7c0dd9bb7c8e9e7bf78d1a516ea809c68a773f7432d5"
+    },
+    {
+      "path": "sdk/ontology/objects/KnowledgeGraphArtifact.ts",
+      "sha256": "726a0d2632b26450d24390bb4bafa74c223b0459a7370ee4214fb58817cba92c"
+    },
+    {
+      "path": "sdk/ontology/objects/ObservabilityMetric.ts",
+      "sha256": "8323dda4c9054189bf24bbd51b7dee39444caef95f9dd23e8b8d948c7aaf190b"
+    },
+    {
+      "path": "sdk/ontology/objects/ReasoningCrate.ts",
+      "sha256": "b65726002a5f28359792ed3a5f403d3f1258e804877cb17eeb94628a09f21eb8"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "06c26b3192c51cf88009a8c5b6ee4439950132bb30ed3e55b3a1740c72f3515d"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "444ac9fccdcb7fda17b74a4475f4ccce50a1aee61cf06b86116294954ba3b1c1"
+    },
+    {
+      "path": "sdk/ontology/objects/SparqlQueryPlan.ts",
+      "sha256": "3ffa601b663d4bc41f42f8e2c232aa707b9c10bec9794a1f07d27f7bcd08346b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
